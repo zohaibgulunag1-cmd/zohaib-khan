@@ -1,964 +1,950 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Surrani Computer & Typing Academy</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: #f0f4f8;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1400px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-        }
-        .header {
-            background: linear-gradient(135deg, #1a3a5c, #2a5f7a);
-            color: white;
-            padding: 20px 30px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .header h1 {
-            font-size: 26px;
-            font-weight: 700;
-        }
-        .header h1 span {
-            color: #ffd966;
-        }
-        .header .contact {
-            font-size: 18px;
-            background: rgba(255,255,255,0.15);
-            padding: 8px 18px;
-            border-radius: 30px;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-        .admin-login-box {
-            background: #eaf2f9;
-            padding: 15px 25px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            align-items: center;
-            justify-content: space-between;
-            border: 2px solid #b0c7db;
-        }
-        .admin-login-box .mode-badge {
-            font-weight: 700;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-        }
-        .mode-student {
-            background: #d4edda;
-            color: #0b5e2e;
-        }
-        .mode-admin {
-            background: #cce5ff;
-            color: #004085;
-        }
-        .login-section {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-        .login-section input {
-            padding: 8px 14px;
-            border: 1px solid #b0c7db;
-            border-radius: 8px;
-            font-size: 14px;
-            width: 200px;
-        }
-        .login-section input:focus {
-            outline: 2px solid #2a5f7a;
-            border-color: transparent;
-        }
-        .login-section button {
-            padding: 8px 24px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            background: #1a3a5c;
-            color: white;
-            transition: 0.3s;
-        }
-        .login-section button:hover {
-            background: #0f2a44;
-        }
-        .login-section .logout-btn {
-            background: #e74c3c;
-        }
-        .login-section .logout-btn:hover {
-            background: #c0392b;
-        }
-        .admin-msg {
-            background: #d4edda;
-            color: #0b5e2e;
-            padding: 10px 16px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            display: none;
-            border: 1px solid #28a745;
-        }
-        .admin-msg.show {
-            display: block;
-        }
-        .error-msg {
-            background: #f8d7da;
-            color: #721c24;
-            padding: 10px 16px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            display: none;
-            border: 1px solid #dc3545;
-        }
-        .error-msg.show {
-            display: block;
-        }
-        .main-layout {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .sidebar {
-            width: 220px;
-            min-width: 200px;
-            background: #eaf2f9;
-            border-radius: 12px;
-            padding: 15px;
-            height: fit-content;
-        }
-        .sidebar h3 {
-            color: #1a3a5c;
-            margin-bottom: 12px;
-            font-size: 18px;
-            text-align: center;
-            border-bottom: 2px solid #b0c7db;
-            padding-bottom: 8px;
-        }
-        .batch-list {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            max-height: 500px;
-            overflow-y: auto;
-        }
-        .batch-btn {
-            padding: 10px 12px;
-            border: none;
-            border-radius: 8px;
-            background: white;
-            color: #1a3a5c;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-            text-align: left;
-            font-size: 14px;
-            border: 1px solid #dce5ed;
-        }
-        .batch-btn:hover {
-            background: #d4e2f0;
-            transform: translateX(4px);
-        }
-        .batch-btn.active {
-            background: #1a3a5c;
-            color: white;
-            border-color: #1a3a5c;
-        }
-        .batch-btn .badge {
-            background: #2a5f7a;
-            color: white;
-            border-radius: 50%;
-            padding: 1px 8px;
-            font-size: 11px;
-            float: right;
-        }
-        .batch-btn.active .badge {
-            background: #ffd966;
-            color: #1a3a5c;
-        }
-        .content {
-            flex: 1;
-            min-width: 300px;
-        }
-        .batch-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 15px;
-            padding: 10px 15px;
-            background: #f8fafc;
-            border-radius: 10px;
-            border: 1px solid #dce5ed;
-        }
-        .batch-header h2 {
-            color: #1a3a5c;
-            font-size: 20px;
-        }
-        .batch-header .batch-date {
-            font-size: 14px;
-            color: #555;
-            background: white;
-            padding: 5px 14px;
-            border-radius: 20px;
-            border: 1px solid #b0c7db;
-        }
-        .batch-header .batch-date input {
-            border: none;
-            background: transparent;
-            font-size: 14px;
-            padding: 4px 8px;
-            width: 120px;
-            cursor: pointer;
-        }
-        .batch-header .batch-date input:focus {
-            outline: none;
-        }
-        .form-section {
-            background: #eaf2f9;
-            padding: 20px 25px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            display: none;
-            flex-wrap: wrap;
-            gap: 10px 15px;
-            align-items: flex-end;
-        }
-        .form-section.show {
-            display: flex;
-        }
-        .form-section input {
-            padding: 10px 14px;
-            border: 1px solid #b0c7db;
-            border-radius: 8px;
-            font-size: 14px;
-            flex: 1 1 140px;
-            min-width: 120px;
-            background: white;
-        }
-        .form-section input:focus {
-            outline: 2px solid #2a5f7a;
-            border-color: transparent;
-        }
-        .form-section .small-input {
-            flex: 0 1 100px;
-            min-width: 80px;
-        }
-        .form-section .date-input {
-            flex: 0 1 130px;
-            min-width: 110px;
-        }
-        .form-section button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .btn-save {
-            background: #1a3a5c;
-            color: white;
-        }
-        .btn-save:hover {
-            background: #0f2a44;
-        }
-        .btn-update {
-            background: #d49b2b;
-            color: white;
-        }
-        .btn-update:hover {
-            background: #b8860b;
-        }
-        .btn-another {
-            background: #27ae60;
-            color: white;
-        }
-        .btn-another:hover {
-            background: #1e8449;
-        }
-        .form-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .search-bar {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .search-bar input {
-            flex: 1;
-            padding: 10px 16px;
-            border: 1px solid #b0c7db;
-            border-radius: 8px;
-            font-size: 15px;
-            min-width: 200px;
-        }
-        .search-bar input:focus {
-            outline: 2px solid #2a5f7a;
-            border-color: transparent;
-        }
-        .search-bar button {
-            padding: 10px 24px;
-            background: #2a5f7a;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .search-bar button:hover {
-            background: #1a3a5c;
-        }
-        .search-bar .clear-btn {
-            background: #7f8c8d;
-        }
-        .search-bar .clear-btn:hover {
-            background: #5d6d7e;
-        }
-        .table-wrapper {
-            overflow-x: auto;
-            border-radius: 12px;
-            border: 1px solid #dce5ed;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-            min-width: 1100px;
-        }
-        th {
-            background: #1a3a5c;
-            color: white;
-            padding: 10px 8px;
-            text-align: center;
-            white-space: nowrap;
-            font-size: 12px;
-        }
-        td {
-            padding: 8px 6px;
-            text-align: center;
-            border-bottom: 1px solid #e3eaf0;
-            vertical-align: middle;
-            font-size: 13px;
-        }
-        tr:hover {
-            background: #f4f9ff;
-        }
-        .status-badge {
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 12px;
-            display: inline-block;
-        }
-        .status-enrolled {
-            background: #d4edda;
-            color: #0b5e2e;
-        }
-        .status-promoted {
-            background: #cce5ff;
-            color: #004085;
-        }
-        .fee-cell {
-            font-size: 12px;
-            line-height: 1.6;
-        }
-        .fee-cell .date {
-            display: block;
-            font-size: 10px;
-            color: #888;
-        }
-        .fee-paid {
-            color: #1e7e34;
-            font-weight: 600;
-        }
-        .fee-unpaid {
-            color: #b03a2e;
-            font-weight: 600;
-        }
-        .due-amount {
-            font-weight: 700;
-            color: #c0392b;
-        }
-        .due-amount.paid {
-            color: #1e7e34;
-        }
-        .action-btns button {
-            padding: 3px 10px;
-            margin: 2px 3px;
-            border: none;
-            border-radius: 5px;
-            font-weight: 600;
-            font-size: 11px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-edit {
-            background: #f1c40f;
-            color: #1a1a1a;
-        }
-        .btn-edit:hover {
-            background: #d4ac0d;
-        }
-        .btn-delete {
-            background: #e74c3c;
-            color: white;
-        }
-        .btn-delete:hover {
-            background: #c0392b;
-        }
-        .btn-promote {
-            background: #2e86c1;
-            color: white;
-        }
-        .btn-promote:hover {
-            background: #1a5276;
-        }
-        .no-data {
-            text-align: center;
-            padding: 40px;
-            color: #7f8c8d;
-            font-size: 18px;
-        }
-        .view-only {
-            color: #999;
-            font-size: 11px;
-        }
-        .add-batch-btn {
-            width: 100%;
-            padding: 8px;
-            margin-top: 8px;
-            border: 2px dashed #2a5f7a;
-            border-radius: 8px;
-            background: transparent;
-            color: #2a5f7a;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .add-batch-btn:hover {
-            background: #2a5f7a;
-            color: white;
-        }
-        @media (max-width: 900px) {
-            .sidebar {
-                width: 100%;
-                min-width: auto;
-            }
-            .batch-list {
-                flex-direction: row;
-                flex-wrap: wrap;
-                max-height: none;
-            }
-            .batch-btn {
-                flex: 1;
-                min-width: 80px;
-                text-align: center;
-            }
-            .form-section {
-                flex-direction: column;
-            }
-            .form-section input {
-                width: 100%;
-            }
-            .form-actions {
-                width: 100%;
-            }
-            .form-actions button {
-                flex: 1;
-            }
-            .header {
-                flex-direction: column;
-                text-align: center;
-                gap: 10px;
-            }
-            .admin-login-box {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .login-section {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .login-section input {
-                width: 100%;
-            }
-            .batch-header {
-                flex-direction: column;
-                gap: 8px;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surrani Computer & Typing Academy</title>
+<!-- PWA: makes this installable as an app on phones -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Firebase (cloud database so data syncs across all devices) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyB8JdbdR0jZUdSvHbHZXbsGbMtN2F8SD2w",
+    authDomain: "surrani-academy-management.firebaseapp.com",
+    projectId: "surrani-academy-management",
+    storageBucket: "surrani-academy-management.firebasestorage.app",
+    messagingSenderId: "853388932247",
+    appId: "1:853388932247:web:f8f278d94ade8bd9b3e5d2"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+</script>
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --ink-2:#24355c;
+    --ink-soft:#5a6a8c;
+    --paper:#FAF6EE;
+    --paper-line:#E3DCC8;
+    --paper-line-strong:#cfc6a8;
+    --brass:#C8932B;
+    --brass-dark:#a8761c;
+    --forest:#2F6F4F;
+    --forest-bg:#e7f1ea;
+    --brick:#A6442C;
+    --brick-bg:#f5e7e2;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  h1,h2,h3,.font-display{font-family:'Zilla Slab',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- HEADER ---------- */
+  .topbar{
+    background:var(--ink);
+    color:var(--paper);
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    border-bottom:4px solid var(--brass);
+  }
+  .stamp{
+    width:62px;height:62px;flex:0 0 62px;
+    border-radius:50%;
+    border:3px double var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-8deg);
+    font-family:'Zilla Slab',serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--brass);
+    letter-spacing:0.5px;
+    user-select:none;
+  }
+  .stamp.small{
+    width:26px;height:26px;flex:0 0 26px;font-size:8px;border-width:2px;
+  }
+  .academy-info h1{
+    margin:0 0 4px 0;
+    font-size:22px;
+    font-weight:700;
+    line-height:1.15;
+  }
+  .academy-info .sub{
+    font-size:13px;
+    color:#cdd6e8;
+  }
+  .contact-block{
+    margin-left:auto;
+    text-align:right;
+    font-size:13px;
+    color:#dde4f0;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .admin-toggle{
+    margin-left:14px;
+  }
+  .btn{
+    border:none;
+    border-radius:7px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    transition:filter .15s ease;
+  }
+  .btn:hover{filter:brightness(0.94);}
+  .btn-brass{background:var(--brass);color:#1f1303;}
+  .btn-ink{background:var(--ink-2);color:var(--paper);}
+  .btn-outline{background:transparent;border:1.5px solid currentColor;color:inherit;}
+  .btn-forest{background:var(--forest);color:#fff;}
+  .btn-brick{background:var(--brick);color:#fff;}
+  .btn-ghost{background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.4);}
+  .btn-sm{padding:5px 10px;font-size:12px;}
+
+  /* ---------- SEARCH BAR ---------- */
+  .searchbar{
+    background:#fff;
+    border-bottom:1px solid var(--paper-line-strong);
+    padding:14px 24px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .searchbar input[type=text]{
+    flex:1;
+    min-width:200px;
+    padding:10px 14px;
+    border:1.5px solid var(--paper-line-strong);
+    border-radius:7px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+  }
+  .searchbar input[type=text]:focus{outline:2px solid var(--brass);border-color:var(--brass);}
+  .searchbar .hint{font-size:12px;color:var(--ink-soft);}
+
+  /* ---------- LAYOUT ---------- */
+  .app-body{display:flex;min-height:calc(100vh - 140px);}
+  .sidebar{
+    width:236px;
+    flex:0 0 236px;
+    background:var(--ink-2);
+    color:#dde4f0;
+    padding:16px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .sidebar h3{
+    margin:0;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:#9fb0d6;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+  }
+  .batch-jump{
+    display:flex;gap:6px;
+  }
+  .batch-jump input{
+    width:70px;
+    padding:6px 8px;
+    border-radius:6px;
+    border:1px solid #3c4d77;
+    background:#1f2e52;
+    color:#fff;
+    font-size:13px;
+  }
+  .batch-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:6px;
+    max-height:340px;
+    overflow-y:auto;
+    padding-right:4px;
+  }
+  .batch-cell{
+    background:#1f2e52;
+    border:1px solid #344a78;
+    border-radius:6px;
+    color:#cdd6ee;
+    font-size:12px;
+    font-family:'IBM Plex Mono',monospace;
+    text-align:center;
+    padding:6px 0;
+    cursor:pointer;
+  }
+  .batch-cell:hover{background:#2c3f6b;}
+  .batch-cell.active{
+    background:var(--brass);
+    color:#1f1303;
+    font-weight:700;
+    border-color:var(--brass);
+  }
+  .nav-item{
+    background:#1f2e52;
+    border:1px solid #344a78;
+    border-radius:7px;
+    color:#e7ecf7;
+    padding:10px 12px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+    text-align:left;
+  }
+  .nav-item:hover{background:#2c3f6b;}
+  .nav-item.active{background:var(--brass);color:#1f1303;border-color:var(--brass);}
+  .logout-row{margin-top:auto;}
+
+  .main{
+    flex:1;
+    padding:24px;
+    overflow-x:auto;
+  }
+  .panel-header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .panel-header h2{margin:0;font-size:20px;}
+  .panel-header input[type=date]{
+    padding:7px 10px;
+    border:1.5px solid var(--paper-line-strong);
+    border-radius:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+  .label-tag{font-size:12px;color:var(--ink-soft);font-weight:600;}
+
+  table.ledger{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 1px 0 var(--paper-line-strong);
+  }
+  table.ledger thead th{
+    background:var(--ink);
+    color:var(--paper);
+    text-align:left;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    padding:10px 12px;
+    white-space:nowrap;
+  }
+  table.ledger tbody td{
+    border-bottom:1px solid var(--paper-line);
+    padding:10px 12px;
+    font-size:13.5px;
+    vertical-align:top;
+  }
+  table.ledger tbody tr:hover{background:#fffdf6;}
+  .name-input, .text-input{
+    width:100%;
+    border:1px solid transparent;
+    background:transparent;
+    font-size:13.5px;
+    font-family:'Inter',sans-serif;
+    padding:4px 6px;
+    border-radius:5px;
+  }
+  .name-input:focus,.text-input:focus{border-color:var(--paper-line-strong);background:#fffef9;outline:none;}
+  .fee-cell{min-width:170px;}
+  .fee-cell input.amount{
+    width:100%;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    padding:5px 7px;
+    border:1px solid var(--paper-line-strong);
+    border-radius:5px;
+    margin-bottom:4px;
+  }
+  .fee-cell input[type=date]{
+    width:100%;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:4px 6px;
+    border:1px solid var(--paper-line-strong);
+    border-radius:5px;
+    color:var(--ink-soft);
+  }
+  .fee-total{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:600;
+    color:var(--forest);
+    margin-top:3px;
+  }
+  .status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:4px 10px;
+    border-radius:99px;
+    font-size:11.5px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .status-1{background:var(--brick-bg);color:var(--brick);}
+  .status-2{background:var(--forest-bg);color:var(--forest);}
+  .promote-btn{margin-top:6px;display:block;}
+  .received-btn{
+    border:1.5px solid var(--paper-line-strong);
+    background:#fff;
+    color:var(--ink-soft);
+    border-radius:7px;
+    padding:6px 10px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .received-btn.done{
+    background:var(--forest-bg);
+    color:var(--forest);
+    border-color:var(--forest);
+  }
+  .row-actions{display:flex;gap:6px;flex-wrap:wrap;}
+
+  .empty-state{
+    background:#fff;
+    border:1.5px dashed var(--paper-line-strong);
+    border-radius:var(--radius);
+    padding:40px 20px;
+    text-align:center;
+    color:var(--ink-soft);
+  }
+
+  .result-card{
+    background:#fff;
+    border:1px solid var(--paper-line-strong);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    margin-bottom:14px;
+    max-width:560px;
+  }
+  .result-card h3{margin:0 0 2px 0;font-size:17px;}
+  .result-card .meta{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;}
+  .result-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .result-grid .item{font-size:12.5px;}
+  .result-grid .item .k{color:var(--ink-soft);display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px;}
+  .result-grid .item .v{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+  .doc-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .doc-chip{
+    font-size:11.5px;
+    padding:5px 9px;
+    border-radius:99px;
+    font-weight:600;
+  }
+  .doc-chip.yes{background:var(--forest-bg);color:var(--forest);}
+  .doc-chip.no{background:#f1eee2;color:var(--ink-soft);}
+
+  /* ---------- LOGIN MODAL ---------- */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(27,42,74,0.55);
+    display:flex;align-items:center;justify-content:center;
+    z-index:50;
+    padding:16px;
+  }
+  .login-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:28px 26px;
+    width:100%;
+    max-width:340px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  }
+  .login-card h3{margin-top:0;}
+  .login-card input{
+    width:100%;
+    padding:10px 12px;
+    border:1.5px solid var(--paper-line-strong);
+    border-radius:7px;
+    font-size:14px;
+    margin-bottom:12px;
+  }
+  .login-error{color:var(--brick);font-size:12.5px;margin:-4px 0 10px 0;}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;}
+
+  .toast{
+    position:fixed;
+    bottom:20px;right:20px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:10px 16px;
+    border-radius:7px;
+    font-size:13px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    z-index:60;
+    border-left:4px solid var(--brass);
+  }
+
+  .welcome{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:32px 26px;
+    max-width:520px;
+    border:1px solid var(--paper-line-strong);
+  }
+  .welcome h2{margin-top:0;}
+  .welcome p{color:var(--ink-soft);font-size:14px;line-height:1.6;}
+
+  @media (max-width:820px){
+    .app-body{flex-direction:column;}
+    .sidebar{width:100%;flex:none;}
+    .batch-grid{grid-template-columns:repeat(8,1fr);max-height:none;}
+    .contact-block{margin-left:0;text-align:left;}
+    .result-grid{grid-template-columns:1fr 1fr;}
+  }
+  :focus-visible{outline:2px solid var(--brass);outline-offset:1px;}
+</style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header">
-        <h1>🏫 Surrani <span>Computer & Typing</span> Academy</h1>
-        <div class="contact">📞 0334 5834034</div>
-    </div>
-
-    <div class="admin-login-box">
-        <div>
-            <span id="modeBadge" class="mode-badge mode-student">👤 Student Mode</span>
-            <span style="margin-left:10px;font-size:14px;color:#555;" id="modeStatus">(Search Only)</span>
-        </div>
-        <div class="login-section">
-            <input type="password" id="adminPassword" placeholder="Enter Admin PIN" />
-            <button id="adminLoginBtn">🔐 Login</button>
-            <button id="adminLogoutBtn" class="logout-btn" style="display:none;">🚪 Logout</button>
-        </div>
-    </div>
-
-    <div id="errorMsg" class="error-msg">❌ Incorrect admin PIN! Please try again.</div>
-    <div id="adminMsg" class="admin-msg">✅ You are in <strong>Admin Mode</strong>. You can Add, Edit, Delete, and Promote students.</div>
-
-    <div class="main-layout">
-        <div class="sidebar">
-            <h3>📚 Batches</h3>
-            <div class="batch-list" id="batchList"></div>
-            <button class="add-batch-btn" id="addBatchBtn">➕ Add New Batch</button>
-        </div>
-        <div class="content">
-            <div class="batch-header">
-                <h2 id="batchTitle">Batch 1</h2>
-                <div class="batch-date">📅 <input type="date" id="batchDate" /></div>
-            </div>
-            <div class="form-section" id="studentForm">
-                <input type="hidden" id="editId" value="" />
-                <input type="text" id="studentName" placeholder="👤 Student Name" required />
-                <input type="text" id="fatherName" placeholder="👨 Father Name" required />
-                <input type="text" id="admissionFee" placeholder="💰 Admission" class="small-input" />
-                <input type="date" id="admissionDate" class="date-input" />
-                <input type="text" id="fee1st" placeholder="💰 1st Sem" class="small-input" />
-                <input type="date" id="fee1stDate" class="date-input" />
-                <input type="text" id="fee2nd" placeholder="💰 2nd Sem" class="small-input" />
-                <input type="date" id="fee2ndDate" class="date-input" />
-                <input type="text" id="status" placeholder="📌 Status" style="flex:1;min-width:120px;" />
-                <input type="number" id="dueFee" placeholder="💸 Due Fee" class="small-input" step="0.01" />
-                <div class="form-actions">
-                    <button id="saveBtn" class="btn-save">➕ Add</button>
-                    <button id="updateBtn" class="btn-update" style="display:none;">✏️ Update</button>
-                    <button id="addAnotherBtn" class="btn-another">➕ Add Another</button>
-                </div>
-            </div>
-            <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="🔍 Search by name or father name..." />
-                <button id="searchBtn">Search</button>
-                <button id="clearSearchBtn" class="clear-btn">Clear</button>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Student Name</th>
-                            <th>Father Name</th>
-                            <th>Admission Fee</th>
-                            <th>1st Semester</th>
-                            <th>2nd Semester</th>
-                            <th>Status</th>
-                            <th>Due Fee</th>
-                            <th id="actionsHeader">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentTableBody"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+<div class="topbar">
+  <div class="stamp">SCTA</div>
+  <div class="academy-info">
+    <h1>Surrani Computer &amp; Typing Academy</h1>
+    <div class="sub">Torka Bazar, Surrani (Near Allama Iqbal School)</div>
+  </div>
+  <div class="contact-block">
+    <div>📞 0334-5834034</div>
+    <div id="modeLabel" style="color:#a9c9b0;font-weight:600;"></div>
+  </div>
+  <div class="admin-toggle" id="adminToggleSlot"></div>
 </div>
 
+<div class="searchbar">
+  <input type="text" id="searchInput" placeholder="Search student by name or father's name..." onkeydown="if(event.key==='Enter')doSearch()">
+  <button class="btn btn-brass" onclick="doSearch()">Search</button>
+  <span class="hint" id="searchHint"></span>
+</div>
+
+<div class="app-body" id="appBody"></div>
+
+<div id="modalSlot"></div>
+<div id="toastSlot"></div>
+
 <script>
-    // ============================================================
-    //  CONFIG
-    // ============================================================
-    const ADMIN_PASSWORD = 'bannu123';
+/* ======================= STATE ======================= */
+const ADMIN_PASSWORD = "surrani123"; // academy owner can ask Claude to change this
+const STORAGE_KEY = "academy-data";
 
-    // ============================================================
-    //  DATA
-    // ============================================================
-    let batches = {};
-    let currentBatch = 'Batch 1';
-    let editIndex = null;
-    let isAdmin = false;
+let academyData = { batches: {} };
+let isAdmin = false;
+let view = "welcome"; // welcome | search | batch | certificates
+let currentBatch = null;
+let lastSearchResults = null;
+let dataLoaded = false;
 
-    function loadData() {
-        const stored = localStorage.getItem('batchesData');
-        if (stored) {
-            batches = JSON.parse(stored);
-        } else {
-            batches = {
-                'Batch 1': {
-                    date: '2026-02-06',
-                    students: [
-                        { name: 'Ali Ahmed', father: 'Ahmed Khan', admissionFee: '5000', admissionDate: '2026-01-15', fee1st: '3000', fee1stDate: '2026-02-01', fee2nd: '3000', fee2ndDate: '2026-03-01', status: 'Enrolled 1st semester', dueFee: 0 },
-                        { name: 'Sara Bibi', father: 'Muhammad Yousuf', admissionFee: '5000', admissionDate: '2026-01-10', fee1st: '3000', fee1stDate: '2026-02-01', fee2nd: '0', fee2ndDate: '', status: 'Promoted to 2nd semester', dueFee: 3000 }
-                    ]
-                },
-                'Batch 2': {
-                    date: '2026-02-10',
-                    students: [
-                        { name: 'Fatima Noor', father: 'Muhammad Ali', admissionFee: '5000', admissionDate: '2026-01-20', fee1st: '3000', fee1stDate: '2026-02-10', fee2nd: '0', fee2ndDate: '', status: 'Enrolled 1st semester', dueFee: 3000 }
-                    ]
-                }
-            };
-            saveData();
-        }
-        renderBatches();
-        renderTable();
-        updateBatchHeader();
+/* ======================= STORAGE (Firebase Firestore) ======================= */
+const dataDocRef = db.collection('academy').doc(STORAGE_KEY);
+
+async function loadData(){
+  try{
+    const snap = await dataDocRef.get();
+    if(snap.exists && snap.data() && snap.data().value){
+      academyData = JSON.parse(snap.data().value);
     }
+  }catch(e){
+    console.error('loadData error:', e);
+    academyData = { batches: {} };
+  }
+  dataLoaded = true;
+}
 
-    function saveData() {
-        localStorage.setItem('batchesData', JSON.stringify(batches));
-    }
+async function saveData(){
+  try{
+    await dataDocRef.set({ value: JSON.stringify(academyData) });
+  }catch(e){
+    console.error('saveData error:', e);
+    showToast("Could not save — please try again.");
+  }
+}
 
-    function renderBatches() {
-        const container = document.getElementById('batchList');
-        let html = '';
-        const batchNames = Object.keys(batches).sort();
-        batchNames.forEach(name => {
-            const count = batches[name].students ? batches[name].students.length : 0;
-            const active = name === currentBatch ? 'active' : '';
-            html += `<button class="batch-btn ${active}" onclick="switchBatch('${name}')">📁 ${name} <span class="badge">${count}</span></button>`;
-        });
-        container.innerHTML = html;
-    }
+/* ======================= HELPERS ======================= */
+function sumPlus(str){
+  if(!str) return 0;
+  return str.split('+').map(s=>parseFloat(s.trim())).filter(n=>!isNaN(n)).reduce((a,b)=>a+b,0);
+}
+function escapeHtml(str){
+  if(str===undefined||str===null) return "";
+  return String(str).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+function getBatch(num){
+  if(!academyData.batches[num]){
+    academyData.batches[num] = { date:"", students:[] };
+  }
+  return academyData.batches[num];
+}
+function newStudentId(){
+  return 's' + Date.now() + Math.floor(Math.random()*1000);
+}
+function showToast(msg){
+  const slot = document.getElementById('toastSlot');
+  slot.innerHTML = `<div class="toast">${escapeHtml(msg)}</div>`;
+  setTimeout(()=>{ slot.innerHTML=""; }, 2200);
+}
 
-    function switchBatch(batchName) {
-        currentBatch = batchName;
-        if (!batches[currentBatch]) {
-            batches[currentBatch] = { date: new Date().toISOString().split('T')[0], students: [] };
-            saveData();
-        }
-        updateBatchHeader();
-        renderBatches();
-        renderTable();
-        clearForm();
-        document.getElementById('searchInput').value = '';
-    }
+/* ======================= RENDER: SHELL ======================= */
+function renderShell(){
+  document.getElementById('modeLabel').textContent = isAdmin ? "Admin Mode" : "Student Search";
+  const slot = document.getElementById('adminToggleSlot');
+  slot.innerHTML = isAdmin
+    ? `<button class="btn btn-ghost" onclick="logout()">Log out</button>`
+    : `<button class="btn btn-ghost" onclick="openLogin()">Admin Login</button>`;
+  renderBody();
+}
 
-    function updateBatchHeader() {
-        document.getElementById('batchTitle').textContent = currentBatch;
-        const dateInput = document.getElementById('batchDate');
-        if (batches[currentBatch] && batches[currentBatch].date) {
-            dateInput.value = batches[currentBatch].date;
-        } else {
-            dateInput.value = new Date().toISOString().split('T')[0];
-        }
-    }
+function renderBody(){
+  const body = document.getElementById('appBody');
+  let sidebarHtml = "";
+  if(isAdmin){
+    sidebarHtml = `
+      <div class="sidebar">
+        <h3>Records</h3>
+        <button class="nav-item ${(view==='certificates'||view==='certBatch')?'active':''}" onclick="openCertificates()">📜 Certificates &amp; DMC</button>
+        <h3 style="margin-top:6px;">Batches</h3>
+        <div class="batch-jump">
+          <input type="number" id="jumpInput" min="1" max="200" placeholder="#">
+          <button class="btn btn-sm btn-brass" onclick="jumpToBatch()">Go</button>
+        </div>
+        <div class="batch-grid">${renderBatchGrid()}</div>
+        <div class="logout-row"></div>
+      </div>
+    `;
+  }
+  body.innerHTML = sidebarHtml + `<div class="main" id="mainPanel"></div>`;
+  renderMain();
+}
 
-    document.getElementById('batchDate').addEventListener('change', function() {
-        if (batches[currentBatch]) {
-            batches[currentBatch].date = this.value;
-            saveData();
-        }
+function renderBatchGrid(){
+  let html = "";
+  for(let i=1;i<=200;i++){
+    const active = (view==='batch' && currentBatch===i) ? 'active' : '';
+    html += `<div class="batch-cell ${active}" onclick="openBatch(${i})">${i}</div>`;
+  }
+  return html;
+}
+
+/* ======================= RENDER: MAIN PANEL ======================= */
+function renderMain(){
+  const main = document.getElementById('mainPanel');
+  if(!main) return;
+
+  if(view === "welcome"){
+    main.innerHTML = `
+      <div class="welcome">
+        <h2>Find your record</h2>
+        <p>Type your full name (or your father's name) in the search bar above and press <strong>Search</strong> to view your admission fee, semester fee, term status, and whether your DMC or certificate is ready for collection.</p>
+      </div>
+    `;
+    return;
+  }
+
+  if(view === "search"){
+    renderSearchResults();
+    return;
+  }
+
+  if(view === "batch" && isAdmin){
+    renderBatchTable();
+    return;
+  }
+
+  if(view === "certificates" && isAdmin){
+    renderCertificatesTable();
+    return;
+  }
+
+  if(view === "certBatch" && isAdmin){
+    renderCertificatesBatchTable();
+    return;
+  }
+
+  main.innerHTML = `<div class="welcome"><h2>Find your record</h2><p>Use the search bar above.</p></div>`;
+}
+
+function renderSearchResults(){
+  const main = document.getElementById('mainPanel');
+  const q = (lastSearchResults && lastSearchResults.query) || "";
+  const results = (lastSearchResults && lastSearchResults.items) || [];
+  document.getElementById('searchHint').textContent = results.length ? `${results.length} result(s)` : (q ? "No matches found" : "");
+
+  if(!results.length){
+    main.innerHTML = `<div class="empty-state">No student found matching "${escapeHtml(q)}". Check the spelling and try again.</div>`;
+    return;
+  }
+
+  main.innerHTML = results.map(r=>{
+    const s = r.student;
+    const admTotal = sumPlus(s.admissionFee);
+    const s1Total = sumPlus(s.sem1Fee);
+    const s2Total = sumPlus(s.sem2Fee);
+    const paid = admTotal + s1Total + s2Total;
+    const totalFee = parseFloat(s.totalFee);
+    const hasTotal = !isNaN(totalFee) && s.totalFee !== "";
+    const due = hasTotal ? (totalFee - paid) : null;
+    const dueHtml = hasTotal
+      ? (due > 0
+          ? `<div class="item"><span class="k">Due Fee</span><span class="v" style="color:var(--brick);">Rs ${due}</span></div>`
+          : `<div class="item"><span class="k">Due Fee</span><span class="v" style="color:var(--forest);">Fully Paid</span></div>`)
+      : "";
+    const statusClass = s.status === '2nd' ? 'status-2' : 'status-1';
+    const statusText = s.status === '2nd' ? 'Enrolled in 2nd Term' : 'Enrolled in 1st Term';
+    const adminJump = isAdmin ? `<button class="btn btn-sm btn-ink" style="margin-top:10px;" onclick="openBatch(${r.batch})">Open Batch ${r.batch} →</button>` : "";
+    return `
+      <div class="result-card">
+        <h3>${escapeHtml(s.name)}</h3>
+        <div class="meta">Father's Name: ${escapeHtml(s.fatherName||'—')} &nbsp;•&nbsp; Batch ${r.batch}</div>
+        <span class="status-pill ${statusClass}">${statusText}</span>
+        <div class="result-grid" style="margin-top:12px;">
+          <div class="item"><span class="k">Admission Fee</span><span class="v">Rs ${admTotal} ${s.admissionDate?('· '+s.admissionDate):''}</span></div>
+          <div class="item"><span class="k">1st Sem Fee</span><span class="v">Rs ${s1Total} ${s.sem1Date?('· '+s.sem1Date):''}</span></div>
+          <div class="item"><span class="k">2nd Sem Fee</span><span class="v">Rs ${s2Total} ${s.sem2Date?('· '+s.sem2Date):''}</span></div>
+          ${dueHtml}
+        </div>
+        <div class="doc-row">
+          <span class="doc-chip ${s.dmc1Received?'yes':'no'}">1st Sem DMC ${s.dmc1Received?('✓ received'+(s.dmc1Date?(' · '+s.dmc1Date):'')):'pending'}</span>
+          <span class="doc-chip ${s.dmc2Received?'yes':'no'}">2nd Sem DMC ${s.dmc2Received?('✓ received'+(s.dmc2Date?(' · '+s.dmc2Date):'')):'pending'}</span>
+          <span class="doc-chip ${s.certificateReceived?'yes':'no'}">Certificate ${s.certificateReceived?('✓ received'+(s.certificateDate?(' · '+s.certificateDate):'')):'pending'}</span>
+        </div>
+        ${adminJump}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderBatchTable(){
+  const main = document.getElementById('mainPanel');
+  const batch = getBatch(currentBatch);
+  const rows = batch.students.map(s => studentRow(s)).join("");
+
+  main.innerHTML = `
+    <div class="panel-header">
+      <h2>Batch ${currentBatch}</h2>
+      <span class="label-tag">Batch Date:</span>
+      <input type="date" value="${escapeHtml(batch.date||'')}" onchange="updateBatchDate(this.value)">
+      <button class="btn btn-brass" onclick="addStudent()">+ Add Student</button>
+    </div>
+    ${batch.students.length ? `
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>F. Name</th>
+          <th>Admission Fee</th>
+          <th>1st Sem Fee</th>
+          <th>2nd Sem Fee</th>
+          <th>Due Fee</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>` : `<div class="empty-state">No students yet in Batch ${currentBatch}. Click "+ Add Student" to begin.</div>`}
+  `;
+}
+
+function studentRow(s){
+  const statusClass = s.status === '2nd' ? 'status-2' : 'status-1';
+  const statusText = s.status === '2nd' ? 'Enrolled in 2nd Term' : 'Enrolled in 1st Term';
+  const promoteBtn = s.status === '2nd' ? '' :
+    `<button class="btn btn-sm btn-forest promote-btn" onclick="promoteStudent('${s.id}')">Promote → 2nd Term</button>`;
+
+  return `
+    <tr>
+      <td><input class="name-input" value="${escapeHtml(s.name)}" onchange="updateStudentField('${s.id}','name',this.value)"></td>
+      <td><input class="name-input" value="${escapeHtml(s.fatherName)}" onchange="updateStudentField('${s.id}','fatherName',this.value)"></td>
+      <td class="fee-cell">${feeInputs(s,'admission')}</td>
+      <td class="fee-cell">${feeInputs(s,'sem1')}</td>
+      <td class="fee-cell">${feeInputs(s,'sem2')}</td>
+      <td class="fee-cell">${dueFeeCell(s)}</td>
+      <td>
+        <span class="status-pill ${statusClass}">${statusText}</span>
+        ${promoteBtn}
+      </td>
+      <td class="row-actions">
+        <button class="btn btn-sm btn-brick" onclick="deleteStudent('${s.id}')">Delete</button>
+      </td>
+    </tr>
+  `;
+}
+
+function feeInputs(s, key){
+  const feeField = key+'Fee';
+  const dateField = key==='admission' ? 'admissionDate' : (key+'Date');
+  const total = sumPlus(s[feeField]);
+  return `
+    <input class="amount" placeholder="e.g. 1000+2000" value="${escapeHtml(s[feeField])}" onchange="updateStudentField('${s.id}','${feeField}',this.value)">
+    <input type="date" value="${escapeHtml(s[dateField]||'')}" onchange="updateStudentField('${s.id}','${dateField}',this.value)">
+    <div class="fee-total">Total: Rs ${total}</div>
+  `;
+}
+
+function dueFeeCell(s){
+  const paid = sumPlus(s.admissionFee) + sumPlus(s.sem1Fee) + sumPlus(s.sem2Fee);
+  const totalFee = parseFloat(s.totalFee);
+  const hasTotal = !isNaN(totalFee) && s.totalFee !== "";
+  const due = hasTotal ? (totalFee - paid) : null;
+  const dueDisplay = !hasTotal
+    ? `<div class="fee-total" style="color:var(--ink-soft);">Set total fee →</div>`
+    : due > 0
+      ? `<div class="fee-total" style="color:var(--brick);">Due: Rs ${due}</div>`
+      : `<div class="fee-total" style="color:var(--forest);">Fully Paid${due<0?(' (extra Rs '+(-due)+')'):''}</div>`;
+  return `
+    <input class="amount" placeholder="Total course fee" value="${escapeHtml(s.totalFee)}" onchange="updateStudentField('${s.id}','totalFee',this.value)">
+    ${dueDisplay}
+  `;
+}
+
+function renderCertificatesTable(){
+  const main = document.getElementById('mainPanel');
+  main.innerHTML = `
+    <div class="panel-header">
+      <h2>Certificates &amp; DMC — choose a batch</h2>
+    </div>
+    <div class="batch-grid" style="grid-template-columns:repeat(10,1fr);max-height:none;max-width:680px;">
+      ${(function(){let h="";for(let i=1;i<=200;i++){h+=`<div class="batch-cell" style="background:#fff;color:var(--ink);border-color:var(--paper-line-strong);" onclick="openCertificatesBatch(${i})">${i}</div>`;}return h;})()}
+    </div>
+  `;
+}
+
+function renderCertificatesBatchTable(){
+  const main = document.getElementById('mainPanel');
+  const batch = getBatch(currentBatch);
+  const rows = batch.students.map(s => `
+    <tr>
+      <td><input class="name-input" value="${escapeHtml(s.name)}" onchange="updateStudentField('${s.id}','name',this.value)"></td>
+      <td><input class="name-input" value="${escapeHtml(s.fatherName)}" onchange="updateStudentField('${s.id}','fatherName',this.value)"></td>
+      <td class="fee-cell">${docCell(s,'dmc1Received','dmc1Date')}</td>
+      <td class="fee-cell">${docCell(s,'dmc2Received','dmc2Date')}</td>
+      <td class="fee-cell">${docCell(s,'certificateReceived','certificateDate')}</td>
+    </tr>
+  `).join("");
+
+  main.innerHTML = `
+    <div class="panel-header">
+      <h2>Certificates &amp; DMC — Batch ${currentBatch}</h2>
+      <button class="btn btn-outline" onclick="openCertificates()">← Back to batch list</button>
+      <button class="btn btn-brass" onclick="addStudent()">+ Add Student</button>
+    </div>
+    ${batch.students.length ? `
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>F. Name</th>
+          <th>1st Sem DMC</th>
+          <th>2nd Sem DMC</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>` : `<div class="empty-state">No students in Batch ${currentBatch} yet. Click "+ Add Student" to begin.</div>`}
+  `;
+}
+
+function docCell(s, field, dateField){
+  const btn = s[field]
+    ? `<button class="received-btn done" onclick="toggleDoc('${s.id}','${field}','${dateField}')">✓ Received by Student</button>`
+    : `<button class="received-btn" onclick="toggleDoc('${s.id}','${field}','${dateField}')">Mark Received</button>`;
+  return `
+    ${btn}
+    <input type="date" value="${escapeHtml(s[dateField]||'')}" onchange="updateStudentField('${s.id}','${dateField}',this.value)" style="margin-top:6px;width:100%;font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:4px 6px;border:1px solid var(--paper-line-strong);border-radius:5px;color:var(--ink-soft);">
+  `;
+}
+
+/* ======================= ACTIONS ======================= */
+function openBatch(num){
+  if(!isAdmin) return;
+  currentBatch = num;
+  view = 'batch';
+  renderBody();
+}
+function jumpToBatch(){
+  const v = parseInt(document.getElementById('jumpInput').value, 10);
+  if(v>=1 && v<=200) openBatch(v);
+}
+function openCertificates(){
+  if(!isAdmin) return;
+  view = 'certificates';
+  currentBatch = null;
+  renderBody();
+}
+function openCertificatesBatch(num){
+  currentBatch = num;
+  view = 'certBatch';
+  renderBody();
+}
+
+function updateBatchDate(val){
+  getBatch(currentBatch).date = val;
+  saveData();
+}
+
+async function addStudent(){
+  const batch = getBatch(currentBatch);
+  batch.students.push({
+    id:newStudentId(), name:"New Student", fatherName:"",
+    admissionFee:"", admissionDate:"",
+    sem1Fee:"", sem1Date:"",
+    sem2Fee:"", sem2Date:"",
+    totalFee:"",
+    status:"1st",
+    dmc1Received:false, dmc1Date:"",
+    dmc2Received:false, dmc2Date:"",
+    certificateReceived:false, certificateDate:""
+  });
+  await saveData();
+  if(view === 'certBatch') renderCertificatesBatchTable();
+  else renderBatchTable();
+}
+
+function findStudentInCurrentBatch(id){
+  const batch = getBatch(currentBatch);
+  return batch.students.find(s=>s.id===id);
+}
+
+async function updateStudentField(id, field, value){
+  const s = findStudentInCurrentBatch(id);
+  if(!s) return;
+  s[field] = value;
+  await saveData();
+  if(view === 'certBatch') renderCertificatesBatchTable();
+  else renderBatchTable();
+}
+
+async function promoteStudent(id){
+  const s = findStudentInCurrentBatch(id);
+  if(!s) return;
+  s.status = '2nd';
+  await saveData();
+  renderBatchTable();
+  showToast(`${s.name} promoted to 2nd Term`);
+}
+
+async function deleteStudent(id){
+  const batch = getBatch(currentBatch);
+  batch.students = batch.students.filter(s=>s.id!==id);
+  await saveData();
+  renderBatchTable();
+}
+
+async function toggleDoc(id, field, dateField){
+  const batch = getBatch(currentBatch);
+  const s = batch.students.find(x=>x.id===id);
+  if(!s) return;
+  s[field] = !s[field];
+  if(s[field] && !s[dateField]){
+    s[dateField] = new Date().toISOString().slice(0,10);
+  }
+  await saveData();
+  renderCertificatesBatchTable();
+}
+
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){ view='welcome'; document.getElementById('searchHint').textContent=''; renderBody(); return; }
+  const items = [];
+  Object.keys(academyData.batches).forEach(batchNum=>{
+    const batch = academyData.batches[batchNum];
+    batch.students.forEach(s=>{
+      const name = (s.name||'').toLowerCase();
+      const father = (s.fatherName||'').toLowerCase();
+      if(name.includes(q) || father.includes(q)){
+        items.push({ batch: batchNum, student: s });
+      }
     });
+  });
+  lastSearchResults = { query:q, items };
+  view = 'search';
+  renderBody();
+}
 
-    document.getElementById('addBatchBtn').addEventListener('click', function() {
-        const batchNumbers = Object.keys(batches).map(b => parseInt(b.replace('Batch ', '')) || 0);
-        const nextNum = Math.max(0, ...batchNumbers) + 1;
-        const newBatch = 'Batch ' + nextNum;
-        batches[newBatch] = { date: new Date().toISOString().split('T')[0], students: [] };
-        saveData();
-        switchBatch(newBatch);
-    });
+/* ======================= LOGIN ======================= */
+function openLogin(){
+  document.getElementById('modalSlot').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this) closeLogin()">
+      <div class="login-card">
+        <h3>Admin Login</h3>
+        <input type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter')tryLogin()">
+        <div class="login-error" id="loginError" style="display:none;">Incorrect password.</div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="closeLogin()">Cancel</button>
+          <button class="btn btn-brass" onclick="tryLogin()">Log In</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('pwInput').focus();
+}
+function closeLogin(){ document.getElementById('modalSlot').innerHTML=""; }
+function tryLogin(){
+  const val = document.getElementById('pwInput').value;
+  if(val === ADMIN_PASSWORD){
+    isAdmin = true;
+    closeLogin();
+    view = 'welcome';
+    renderShell();
+    showToast("Logged in as Admin");
+  }else{
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+function logout(){
+  isAdmin = false;
+  view = 'welcome';
+  currentBatch = null;
+  renderShell();
+}
 
-    function renderTable(filteredData = null) {
-        const tbody = document.getElementById('studentTableBody');
-        const batch = batches[currentBatch];
-        if (!batch) {
-            tbody.innerHTML = `<tr><td colspan="9" class="no-data">📭 No batch selected</td></tr>`;
-            return;
-        }
-        let data = filteredData !== null ? filteredData : batch.students;
-        if (data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="9" class="no-data">📭 No students in ${currentBatch}</td></tr>`;
-            return;
-        }
-        let html = '';
-        data.forEach((student, index) => {
-            const realIndex = batch.students.indexOf(student);
-            const serial = index + 1;
-            const statusClass = student.status && student.status.toLowerCase().includes('promoted') ? 'status-promoted' : 'status-enrolled';
-            let actionsHtml = '';
-            if (isAdmin) {
-                actionsHtml = `
-                    <button class="btn-edit" onclick="editStudent(${realIndex})">✏️</button>
-                    <button class="btn-promote" onclick="promoteStudent(${realIndex})">⬆</button>
-                    <button class="btn-delete" onclick="deleteStudent(${realIndex})">🗑</button>
-                `;
-            } else {
-                actionsHtml = `<span class="view-only">🔒 View</span>`;
-            }
-            const due = student.dueFee || 0;
-            html += `
-                <tr>
-                    <td>${serial}</td>
-                    <td><strong>${student.name}</strong></td>
-                    <td>${student.father}</td>
-                    <td class="fee-cell">
-                        <span class="${student.admissionFee && student.admissionFee !== '0' ? 'fee-paid' : 'fee-unpaid'}">${student.admissionFee || '0'}</span>
-                        ${student.admissionDate ? `<span class="date">📅 ${formatDate(student.admissionDate)}</span>` : ''}
-                    </td>
-                    <td class="fee-cell">
-                        <span class="${student.fee1st && student.fee1st !== '0' ? 'fee-paid' : 'fee-unpaid'}">${student.fee1st || '0'}</span>
-                        ${student.fee1stDate ? `<span class="date">📅 ${formatDate(student.fee1stDate)}</span>` : ''}
-                    </td>
-                    <td class="fee-cell">
-                        <span class="${student.fee2nd && student.fee2nd !== '0' ? 'fee-paid' : 'fee-unpaid'}">${student.fee2nd || '0'}</span>
-                        ${student.fee2ndDate ? `<span class="date">📅 ${formatDate(student.fee2ndDate)}</span>` : ''}
-                    </td>
-                    <td><span class="status-badge ${statusClass}">${student.status || 'N/A'}</span></td>
-                    <td class="${due > 0 ? 'due-amount' : 'due-amount paid'}">${due > 0 ? '💸 ' + due : '✔ Paid'}</td>
-                    <td class="action-btns">${actionsHtml}</td>
-                </tr>
-            `;
-        });
-        tbody.innerHTML = html;
-    }
+/* ======================= PWA: SERVICE WORKER ======================= */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
 
-    function formatDate(dateStr) {
-        if (!dateStr) return '';
-        const d = new Date(dateStr + 'T00:00:00');
-        return d.toLocaleDateString('en-GB');
-    }
-
-    // ============================================================
-    //  ADMIN LOGIN
-    // ============================================================
-    document.getElementById('adminLoginBtn').addEventListener('click', function() {
-        const password = document.getElementById('adminPassword').value;
-        const errorMsg = document.getElementById('errorMsg');
-        if (password === ADMIN_PASSWORD) {
-            isAdmin = true;
-            errorMsg.className = 'error-msg';
-            document.getElementById('modeBadge').className = 'mode-badge mode-admin';
-            document.getElementById('modeBadge').textContent = '🔑 Admin Mode';
-            document.getElementById('modeStatus').textContent = '(Full Access)';
-            document.getElementById('adminMsg').className = 'admin-msg show';
-            document.getElementById('studentForm').className = 'form-section show';
-            document.getElementById('adminLoginBtn').style.display = 'none';
-            document.getElementById('adminLogoutBtn').style.display = 'inline-block';
-            document.getElementById('actionsHeader').textContent = 'Actions';
-            document.getElementById('adminPassword').value = '';
-            renderTable();
-        } else {
-            errorMsg.className = 'error-msg show';
-            document.getElementById('adminPassword').value = '';
-            document.getElementById('adminPassword').focus();
-        }
-    });
-
-    document.getElementById('adminLogoutBtn').addEventListener('click', function() {
-        isAdmin = false;
-        document.getElementById('modeBadge').className = 'mode-badge mode-student';
-        document.getElementById('modeBadge').textContent = '👤 Student Mode';
-        document.getElementById('modeStatus').textContent = '(Search Only)';
-        document.getElementById('adminMsg').className = 'admin-msg';
-        document.getElementById('studentForm').className = 'form-section';
-        document.getElementById('adminLoginBtn').style.display = 'inline-block';
-        document.getElementById('adminLogoutBtn').style.display = 'none';
-        document.getElementById('actionsHeader').textContent = 'Actions';
-        document.getElementById('errorMsg').className = 'error-msg';
-        clearForm();
-        renderTable();
-    });
-
-    document.getElementById('adminPassword').addEventListener('keyup', function(e) {
-        if (e.key === 'Enter') {
-            document.getElementById('adminLoginBtn').click();
-        }
-    });
-
-    // ============================================================
-    //  FORM FUNCTIONS
-    // ============================================================
-    function getFormData() {
-        return {
-            name: document.getElementById('studentName').value.trim(),
-            father: document.getElementById('fatherName').value.trim(),
-            admissionFee: document.getElementById('admissionFee').value.trim() || '0',
-            admissionDate: document.getElementById('admissionDate').value || '',
-            fee1st: document.getElementById('fee1st').value.trim() || '0',
-            fee1stDate: document.getElementById('fee1stDate').value || '',
-            fee2nd: document.getElementById('fee2nd').value.trim() || '0',
-            fee2ndDate: document.getElementById('fee2ndDate').value || '',
-            status: document.getElementById('status').value.trim() || 'Enrolled 1st semester',
-            dueFee: parseFloat(document.getElementById('dueFee').value) || 0
-        };
-    }
-
-    function clearForm() {
-        document.getElementById('editId').value = '';
-        document.getElementById('studentName').value = '';
-        document.getElementById('fatherName').value = '';
-        document.getElementById('admissionFee').value = '';
-        document.getElementById('admissionDate').value = '';
-        document.getElementById('fee1st').value = '';
-        document.getElementById('fee1stDate').value = '';
-        document.getElementById('fee2nd').value = '';
-        document.getElementById('fee2ndDate').value = '';
-        document.getElementById('status').value = '';
-        document.getElementById('dueFee').value = '';
-        document.getElementById('saveBtn').style.display = 'inline-block';
-        document.getElementById('updateBtn').style.display = 'none';
-        editIndex = null;
-    }
-
-    // ============================================================
-    //  ADD STUDENT
-    // ============================================================
-    document.getElementById('saveBtn').addEventListener('click', function() {
-        if (!isAdmin) { alert('⚠️ Only admin can add!'); return; }
-        const batch = batches[currentBatch];
-        if (!batch) { alert('⚠️ No batch!'); return; }
-        const data = getFormData();
-        if (!data.name || !data.father) {
-            alert('⚠️ Enter Name and Father Name.');
-            return;
-        }
-        batch.students.push(data);
-        saveData();
-        renderBatches();
-        renderTable();
-        clearForm();
-        document.getElementById('studentName').focus();
-    });
-
-    // ============================================================
-    //  ADD ANOTHER
-    // ============================================================
-    document.getElementById('addAnotherBtn').addEventListener('click', function() {
-        if (!isAdmin) { alert('⚠️ Only admin can add!'); return; }
-        const batch = batches[currentBatch];
-        if (!batch) { alert('⚠️ No batch!'); return; }
-        const data = getFormData();
-        if (!data.name || !data.father) {
-            alert('⚠️ Enter Name and Father Name.');
-            return;
-        }
-        batch.students.push(data);
-        saveData();
-        renderBatches();
-        renderTable();
-        clearForm();
-        document.getElementById('studentName').focus();
-    });
-
-    // ============================================================
-    //  EDIT STUDENT
-    // ============================================================
-    function editStudent(index) {
-        if (!isAdmin) { alert('⚠️ Only admin can edit!'); return; }
-        const student = batches[currentBatch].students[index];
-        if (!student) return;
-        document.getElementById('editId').value = index;
-        document.getElementById('studentName').value = student.name || '';
-        document.getElementById('fatherName').value = student.father || '';
-        document.getElementById('admissionFee').value = student.admissionFee || '';
-        document.getElementById('admissionDate').value = student.admissionDate || '';
-        document.getElementById('fee1st').value = student.fee1st || '';
-        document.getElementById('fee1stDate').value = student.fee1stDate || '';
-        document.getElementById('fee2nd').value = student.fee2nd || '';
-        document.getElementById('fee2ndDate').value = student.fee2ndDate || '';
-        document.getElementById('status').value = student.status || '';
-        document.getElementById('dueFee').value = student.dueFee || '';
-        document.getElementById('saveBtn').style.display = 'none';
-        document.getElementById('updateBtn').style.display = 'inline-block';
-        editIndex = index;
-    }
-
-    // ============================================================
-    //  UPDATE STUDENT
-    // ============================================================
-    document.getElementById('updateBtn').addEventListener('click', function() {
-        if (!isAdmin) { alert('⚠️ Only admin can update!'); return; }
-        const index = parseInt(document.getElementById('editId').value);
-        if (isNaN(index) || index < 0 || index >= batches[currentBatch].students.length) {
-            alert('⚠️ Invalid student!');
-            return;
-        }
-        const data = getFormData();
-        if (!data.name || !data.father) {
-            alert('⚠️ Enter Name and Father Name.');
-            return;
-        }
-        batches[currentBatch].students[index] = data;
-        saveData();
-        renderBatches();
-        renderTable();
-        clearForm();
-        document.getElementById('saveBtn').style.display = 'inline-block';
-        document.getElementById('updateBtn').style.display = 'none';
-        editIndex = null;
-    });
-
-    // ============================================================
-    //  PROMOTE STUDENT
-    // ============================================================
-    function promoteStudent(index) {
-        if (!isAdmin) { alert('⚠️ Only admin can promote!'); return; }
-        const student = batches[currentBatch].students[index];
-        if (!student) return;
-        if (student.status && student.status.toLowerCase().includes('promoted')) {
-            alert('ℹ️ Already promoted!');
-            return;
-        }
-        if (!confirm(`Promote "${student.name}" to 2nd semester?`)) return;
-        student.status = 'Promoted to 2nd semester';
-        saveData();
-        renderTable();
-    }
-
-    // ============================================================
-    //  DELETE STUDENT
-    // ============================================================
-    function deleteStudent(index) {
-        if (!isAdmin) { alert('⚠️ Only admin can delete!'); return; }
-        const student = batches[currentBatch].students[index];
-        if (!student) return;
-        if (!confirm(`Delete "${student.name}"?`)) return;
-        batches[currentBatch].students.splice(index, 1);
-        saveData();
-        renderBatches();
-        renderTable();
-        if (editIndex === index) {
-            clearForm();
-            document.getElementById('saveBtn').style.display = 'inline-block';
-            document.getElementById('updateBtn').style.display = 'none';
-            editIndex = null;
-        }
-    }
-
-    // ============================================================
-    //  SEARCH
-    // ============================================================
-    document.getElementById('search
+/* ======================= INIT ======================= */
+async function init(){
+  document.getElementById('appBody').innerHTML = `<div class="main"><div class="empty-state">Loading academy records…</div></div>`;
+  await loadData();
+  renderShell();
+}
+init();
+</script>
+</body>
+</html>
