@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Surrani Computer & Typing Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f0f4f8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #1a3a5c, #2a5f7a);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+        }
+        .header h1 span {
+            color: #ffd966;
+        }
+        .header .contact {
+            font-size: 18px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .admin-login-box {
+            background: #eaf2f9;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid #b0c7db;
+        }
+        .admin-login-box .mode-badge {
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .mode-student {
+            background: #d4edda;
+            color: #0b5e2e;
+        }
+        .mode-admin {
+            background: #cce5ff;
+            color: #004085;
+        }
+        .login-section {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .login-section input {
+            padding: 8px 14px;
+            border: 1px solid #b0c7db;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 200px;
+        }
+        .login-section input:focus {
+            outline: 2px solid #2a5f7a;
+            border-color: transparent;
+        }
+        .login-section button {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #1a3a5c;
+            color: white;
+            transition: 0.3s;
+        }
+        .login-section button:hover {
+            background: #0f2a44;
+        }
+        .login-section .logout-btn {
+            background: #e74c3c;
+        }
+        .login-section .logout-btn:hover {
+            background: #c0392b;
+        }
+        .admin-msg {
+            background: #d4edda;
+            color: #0b5e2e;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+            border: 1px solid #28a745;
+        }
+        .admin-msg.show {
+            display: block;
+        }
+        .error-msg {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+            border: 1px solid #dc3545;
+        }
+        .error-msg.show {
+            display: block;
+        }
+        .main-layout {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .sidebar {
+            width: 220px;
+            min-width: 200px;
+            background: #eaf2f9;
+            border-radius: 12px;
+            padding: 15px;
+            height: fit-content;
+        }
+        .sidebar h3 {
+            color: #1a3a5c;
+            margin-bottom: 12px;
+            font-size: 18px;
+            text-align: center;
+            border-bottom: 2px solid #b0c7db;
+            padding-bottom: 8px;
+        }
+        .batch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .batch-btn {
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #1a3a5c;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: left;
+            font-size: 14px;
+            border: 1px solid #dce5ed;
+        }
+        .batch-btn:hover {
+            background: #d4e2f0;
+            transform: translateX(4px);
+        }
+        .batch-btn.active {
+            background: #1a3a5c;
+            color: white;
+            border-color: #1a3a5c;
+        }
+        .batch-btn .badge {
+            background: #2a5f7a;
+            color: white;
+            border-radius: 50%;
+            padding: 1px 8px;
+            font-size: 11px;
+            float: right;
+        }
+        .batch-btn.active .badge {
+            background: #ffd966;
+            color: #1a3a5c;
+        }
+        .content {
+            flex: 1;
+            min-width: 300px;
+        }
+        .batch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #dce5ed;
+        }
+        .batch-header h2 {
+            color: #1a3a5c;
+            font-size: 20px;
+        }
+        .batch-header .batch-date {
+            font-size: 14px;
+            color: #555;
+            background: white;
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1px solid #b0c7db;
+        }
+        .batch-header .batch-date input {
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            padding: 4px 8px;
+            width: 120px;
+            cursor: pointer;
+        }
+        .batch-header .batch-date input:focus {
+            outline: none;
+        }
+        .form-section {
+            background: #eaf2f9;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: none;
+            flex-wrap: wrap;
+            gap: 10px 15px;
+            align-items: flex-end;
+        }
+        .form-section.show {
+            display: flex;
+        }
+        .form-section input {
+            padding: 10px 14px;
+            border: 1px solid #b0c7db;
+            border-radius: 8px;
+            font-size: 14px;
+            flex: 1 1 140px;
+            min-width: 120px;
+            background: white;
+        }
+        .form-section input:focus {
+            outline: 2px solid #2a5f7a;
+            border-color: transparent;
+        }
+        .form-section .small-input {
+            flex: 0 1 100px;
+            min-width: 80px;
+        }
+        .form-section .date-input {
+            flex: 0 1 130px;
+            min-width: 110px;
+        }
+        .form-section button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-save {
+            background: #1a3a5c;
+            color: white;
+        }
+        .btn-save:hover {
+            background: #0f2a44;
+        }
+        .btn-update {
+            background: #d49b2b;
+            color: white;
+        }
+        .btn-update:hover {
+            background: #b8860b;
+        }
+        .btn-another {
+            background: #27ae60;
+            color: white;
+        }
+        .btn-another:hover {
+            background: #1e8449;
+        }
+        .form-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid #b0c7db;
+            border-radius: 8px;
+            font-size: 15px;
+            min-width: 200px;
+        }
+        .search-bar input:focus {
+            outline: 2px solid #2a5f7a;
+            border-color: transparent;
+        }
+        .search-bar button {
+            padding: 10px 24px;
+            background: #2a5f7a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .search-bar button:hover {
+            background: #1a3a5c;
+        }
+        .search-bar .clear-btn {
+            background: #7f8c8d;
+        }
+        .search-bar .clear-btn:hover {
+            background: #5d6d7e;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #dce5ed;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 1100px;
+        }
+        th {
+            background: #1a3a5c;
+            color: white;
+            padding: 10px 8px;
+            text-align: center;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+        td {
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 1px solid #e3eaf0;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+        tr:hover {
+            background: #f4f9ff;
+        }
+        .status-badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .status-enrolled {
+            background: #d4edda;
+            color: #0b5e2e;
+        }
+        .status-promoted {
+            background: #cce5ff;
+            color: #004085;
+        }
+        .fee-cell {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .fee-cell .date {
+            display: block;
+            font-size: 10px;
+            color: #888;
+        }
+        .fee-paid {
+            color: #1e7e34;
+            font-weight: 600;
+        }
+        .fee-unpaid {
+            color: #b03a2e;
+            font-weight: 600;
+        }
+        .due-amount {
+            font-weight: 700;
+            color: #c0392b;
+        }
+        .due-amount.paid {
+            color: #1e7e34;
+        }
+        .action-btns button {
+            padding: 3px 10px;
+            margin: 2px 3px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 11px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-edit {
+            background: #f1c40f;
+            color: #1a1a1a;
+        }
+        .btn-edit:hover {
+            background: #d4ac0d;
+        }
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+        .btn-promote {
+            background: #2e86c1;
+            color: white;
+        }
+        .btn-promote:hover {
+            background: #1a5276;
+        }
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+        .view-only {
+            color: #999;
+            font-size: 11px;
+        }
+        .add-batch-btn {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            border: 2px dashed #2a5f7a;
+            border-radius: 8px;
+            background: transparent;
+            color: #2a5f7a;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .add-batch-btn:hover {
+            background: #2a5f7a;
+            color: white;
+        }
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 100%;
+                min-width: auto;
+            }
+            .batch-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                max-height: none;
+            }
+            .batch-btn {
+                flex: 1;
+                min-width: 80px;
+                text-align: center;
+            }
+            .form-section {
+                flex-direction: column;
+            }
+            .form-section input {
+                width: 100%;
+            }
+            .form-actions {
+                width: 100%;
+            }
+            .form-actions button {
+                flex: 1;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            .admin-login-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .login-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .login-section input {
+                width: 100%;
+            }
+            .batch-header {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🏫 Surrani <span>Computer & Typing</span> Academy</h1>
+        <div class="contact">📞 0334 5834034</div>
+    </div>
+
+    <div class="admin-login-box">
+        <div>
+            <span id="modeBadge" class="mode-badge mode-student">👤 Student Mode</span>
+            <span style="margin-left:10px;font-size:14px;color:#555;" id="modeStatus">(Search Only)</span>
+        </div>
+        <div class="login-section">
+            <input type="password" id="adminPassword" placeholder="Enter Admin PIN" />
+            <button id="adminLoginBtn">🔐 Login</button>
+            <button id="adminLogoutBtn" class="logout-btn" style="display:none;">🚪 Logout</button>
+        </div>
+    </div>
+
+    <div id="errorMsg" class="error-msg">❌ Incorrect admin PIN! Please try again.</div>
+    <div id="adminMsg" class="admin-msg">✅ You are in <strong>Admin Mode</strong>. You can Add, Edit, Delete, and Promote students.</div>
+
+    <div class="main-layout">
+        <div class="sidebar">
+            <h3>📚 Batches</h3>
+            <div class="batch-list" id="batchList"></div>
+            <button class="add-batch-btn" id="addBatchBtn">➕ Add New Batch</button>
+        </div>
+        <div class="content">
+            <div class="batch-header">
+                <h2 id="batchTitle">Batch 1</h2>
+                <div class="batch-date">📅 <input type="date" id="batchDate" /></div>
+            </div>
+            <div class="form-section" id="studentForm">
+                <input type="hidden" id="editId" value="" />
+                <input type="text" id="studentName" placeholder="👤 Student Name" required />
+                <input type="text" id="fatherName" placeholder="👨 Father Name" required />
+                <input type="text" id="admissionFee" placeholder="💰 Admission" class="small-input" />
+                <input type="date" id="admissionDate" class="date-input" />
+                <input type="text" id="fee1st" placeholder="💰 1st Sem" class="small-input" />
+                <input type="date" id="fee1stDate" class="date-input" />
+                <input type="text" id="fee2nd" placeholder="💰 2nd Sem" class="small-input" />
+                <input type="date" id="fee2ndDate" class="date-input" />
+                <input type="text" id="status" placeholder="📌 Status" style="flex:1;min-width:120px;" />
+                <input type="number" id="dueFee" placeholder="💸 Due Fee" class="small-input" step="0.01" />
+                <div class="form-actions">
+                    <button id="saveBtn" class="btn-save">➕ Add</button>
+                    <button id="updateBtn" class="btn-update" style="display:none;">✏️ Update</button>
+                    <button id="addAnotherBtn" class="btn-another">➕ Add Another</button>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Search by name or father name..." />
+                <button id="searchBtn">Search</button>
+                <button id="clearSearchBtn" class="clear-btn">Clear</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Father Name</th>
+                            <th>Admission Fee</th>
+                            <th>1st Semester</th>
+                            <th>2nd Semester</th>
+                            <th>Status</th>
+                            <th>Due Fee</th>
+                            <th id="actionsHeader">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    //  CONFIG
+    // ============================================================
+    const ADMIN_PASSWORD = 'bannu123';
+
+    // ============================================================
+    //  DATA
+    // ============================================================
+    let batches = {};
+    let currentBatch = 'Batch 1';
+    let editIndex = null;
+    let isAdmin = false;
+
+    function loadData() {
+        const stored = localStorage.getItem('batchesData');
+        if (stored) {
+            batches = JSON.parse(stored);
+        } else {
+            batches = {
+                'Batch 1': {
+                    date: '2026-02-06',
+                    students: [
+                        { name: 'Ali Ahmed', father: 'Ahmed Khan', admissionFee: '5000', admissionDate: '2026-01-15', fee1st: '3000', fee1stDate: '2026-02-01', fee2nd: '3000', fee2ndDate: '2026-03-01', status: 'Enrolled 1st semester', dueFee: 0 },
+                        { name: 'Sara Bibi', father: 'Muhammad Yousuf', admissionFee: '5000', admissionDate: '2026-01-10', fee1st: '3000', fee1stDate: '2026-02-01', fee2nd: '0', fee2ndDate: '', status: 'Promoted to 2nd semester', dueFee: 3000 }
+                    ]
+                },
+                'Batch 2': {
+                    date: '2026-02-10',
+                    students: [
+                        { name: 'Fatima Noor', father: 'Muhammad Ali', admissionFee: '5000', admissionDate: '2026-01-20', fee1st: '3000', fee1stDate: '2026-02-10', fee2nd: '0', fee2ndDate: '', status: 'Enrolled 1st semester', dueFee: 3000 }
+                    ]
+                }
+            };
+            saveData();
+        }
+        renderBatches();
+        renderTable();
+        updateBatchHeader();
+    }
+
+    function saveData() {
+        localStorage.setItem('batchesData', JSON.stringify(batches));
+    }
+
+    function renderBatches() {
+        const container = document.getElementById('batchList');
+        let html = '';
+        const batchNames = Object.keys(batches).sort();
+        batchNames.forEach(name => {
+            const count = batches[name].students ? batches[name].students.length : 0;
+            const active = name === currentBatch ? 'active' : '';
+            html += `<button class="batch-btn ${active}" onclick="switchBatch('${name}')">📁 ${name} <span class="badge">${count}</span></button>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function switchBatch(batchName) {
+        currentBatch = batchName;
+        if (!batches[currentBatch]) {
+            batches[currentBatch] = { date: new Date().toISOString().split('T')[0], students: [] };
+            saveData();
+        }
+        updateBatchHeader();
+        renderBatches();
+        renderTable();
+        clearForm();
+        document.getElementById('searchInput').value = '';
+    }
+
+    function updateBatchHeader() {
+        document.getElementById('batchTitle').textContent = currentBatch;
+        const dateInput = document.getElementById('batchDate');
+        if (batches[currentBatch] && batches[currentBatch].date) {
+            dateInput.value = batches[currentBatch].date;
+        } else {
+            dateInput.value = new Date().toISOString().split('T')[0];
+        }
+    }
+
+    document.getElementById('batchDate').addEventListener('change', function() {
+        if (batches[currentBatch]) {
+            batches[currentBatch].date = this.value;
+            saveData();
+        }
+    });
+
+    document.getElementById('addBatchBtn').addEventListener('click', function() {
+        const batchNumbers = Object.keys(batches).map(b => parseInt(b.replace('Batch ', '')) || 0);
+        const nextNum = Math.max(0, ...batchNumbers) + 1;
+        const newBatch = 'Batch ' + nextNum;
+        batches[newBatch] = { date: new Date().toISOString().split('T')[0], students: [] };
+        saveData();
+        switchBatch(newBatch);
+    });
+
+    function renderTable(filteredData = null) {
+        const tbody = document.getElementById('studentTableBody');
+        const batch = batches[currentBatch];
+        if (!batch) {
+            tbody.innerHTML = `<tr><td colspan="9" class="no-data">📭 No batch selected</td></tr>`;
+            return;
+        }
+        let data = filteredData !== null ? filteredData : batch.students;
+        if (data.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="9" class="no-data">📭 No students in ${currentBatch}</td></tr>`;
+            return;
+        }
+        let html = '';
+        data.forEach((student, index) => {
+            const realIndex = batch.students.indexOf(student);
+            const serial = index + 1;
+            const statusClass = student.status && student.status.toLowerCase().includes('promoted') ? 'status-promoted' : 'status-enrolled';
+            let actionsHtml = '';
+            if (isAdmin) {
+                actionsHtml = `
+                    <button class="btn-edit" onclick="editStudent(${realIndex})">✏️</button>
+                    <button class="btn-promote" onclick="promoteStudent(${realIndex})">⬆</button>
+                    <button class="btn-delete" onclick="deleteStudent(${realIndex})">🗑</button>
+                `;
+            } else {
+                actionsHtml = `<span class="view-only">🔒 View</span>`;
+            }
+            const due = student.dueFee || 0;
+            html += `
+                <tr>
+                    <td>${serial}</td>
+                    <td><strong>${student.name}</strong></td>
+                    <td>${student.father}</td>
+                    <td class="fee-cell">
+                        <span class="${student.admissionFee && student.admissionFee !== '0' ? 'fee-paid' : 'fee-unpaid'}">${student.admissionFee || '0'}</span>
+                        ${student.admissionDate ? `<span class="date">📅 ${formatDate(student.admissionDate)}</span>` : ''}
+                    </td>
+                    <td class="fee-cell">
+                        <span class="${student.fee1st && student.fee1st !== '0' ? 'fee-paid' : 'fee-unpaid'}">${student.fee1st || '0'}</span>
+                        ${student.fee1stDate ? `<span class="date">📅 ${formatDate(student.fee1stDate)}</span>` : ''}
+                    </td>
+                    <td class="fee-cell">
+                        <span class="${student.fee2nd && student.fee2nd !== '0' ? 'fee-paid' : 'fee-unpaid'}">${student.fee2nd || '0'}</span>
+                        ${student.fee2ndDate ? `<span class="date">📅 ${formatDate(student.fee2ndDate)}</span>` : ''}
+                    </td>
+                    <td><span class="status-badge ${statusClass}">${student.status || 'N/A'}</span></td>
+                    <td class="${due > 0 ? 'due-amount' : 'due-amount paid'}">${due > 0 ? '💸 ' + due : '✔ Paid'}</td>
+                    <td class="action-btns">${actionsHtml}</td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T00:00:00');
+        return d.toLocaleDateString('en-GB');
+    }
+
+    // ============================================================
+    //  ADMIN LOGIN
+    // ============================================================
+    document.getElementById('adminLoginBtn').addEventListener('click', function() {
+        const password = document.getElementById('adminPassword').value;
+        const errorMsg = document.getElementById('errorMsg');
+        if (password === ADMIN_PASSWORD) {
+            isAdmin = true;
+            errorMsg.className = 'error-msg';
+            document.getElementById('modeBadge').className = 'mode-badge mode-admin';
+            document.getElementById('modeBadge').textContent = '🔑 Admin Mode';
+            document.getElementById('modeStatus').textContent = '(Full Access)';
+            document.getElementById('adminMsg').className = 'admin-msg show';
+            document.getElementById('studentForm').className = 'form-section show';
+            document.getElementById('adminLoginBtn').style.display = 'none';
+            document.getElementById('adminLogoutBtn').style.display = 'inline-block';
+            document.getElementById('actionsHeader').textContent = 'Actions';
+            document.getElementById('adminPassword').value = '';
+            renderTable();
+        } else {
+            errorMsg.className = 'error-msg show';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('adminPassword').focus();
+        }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', function() {
+        isAdmin = false;
+        document.getElementById('modeBadge').className = 'mode-badge mode-student';
+        document.getElementById('modeBadge').textContent = '👤 Student Mode';
+        document.getElementById('modeStatus').textContent = '(Search Only)';
+        document.getElementById('adminMsg').className = 'admin-msg';
+        document.getElementById('studentForm').className = 'form-section';
+        document.getElementById('adminLoginBtn').style.display = 'inline-block';
+        document.getElementById('adminLogoutBtn').style.display = 'none';
+        document.getElementById('actionsHeader').textContent = 'Actions';
+        document.getElementById('errorMsg').className = 'error-msg';
+        clearForm();
+        renderTable();
+    });
+
+    document.getElementById('adminPassword').addEventListener('keyup', function(e) {
+        if (e.key === 'Enter') {
+            document.getElementById('adminLoginBtn').click();
+        }
+    });
+
+    // ============================================================
+    //  FORM FUNCTIONS
+    // ============================================================
+    function getFormData() {
+        return {
+            name: document.getElementById('studentName').value.trim(),
+            father: document.getElementById('fatherName').value.trim(),
+            admissionFee: document.getElementById('admissionFee').value.trim() || '0',
+            admissionDate: document.getElementById('admissionDate').value || '',
+            fee1st: document.getElementById('fee1st').value.trim() || '0',
+            fee1stDate: document.getElementById('fee1stDate').value || '',
+            fee2nd: document.getElementById('fee2nd').value.trim() || '0',
+            fee2ndDate: document.getElementById('fee2ndDate').value || '',
+            status: document.getElementById('status').value.trim() || 'Enrolled 1st semester',
+            dueFee: parseFloat(document.getElementById('dueFee').value) || 0
+        };
+    }
+
+    function clearForm() {
+        document.getElementById('editId').value = '';
+        document.getElementById('studentName').value = '';
+        document.getElementById('fatherName').value = '';
+        document.getElementById('admissionFee').value = '';
+        document.getElementById('admissionDate').value = '';
+        document.getElementById('fee1st').value = '';
+        document.getElementById('fee1stDate').value = '';
+        document.getElementById('fee2nd').value = '';
+        document.getElementById('fee2ndDate').value = '';
+        document.getElementById('status').value = '';
+        document.getElementById('dueFee').value = '';
+        document.getElementById('saveBtn').style.display = 'inline-block';
+        document.getElementById('updateBtn').style.display = 'none';
+        editIndex = null;
+    }
+
+    // ============================================================
+    //  ADD STUDENT
+    // ============================================================
+    document.getElementById('saveBtn').addEventListener('click', function() {
+        if (!isAdmin) { alert('⚠️ Only admin can add!'); return; }
+        const batch = batches[currentBatch];
+        if (!batch) { alert('⚠️ No batch!'); return; }
+        const data = getFormData();
+        if (!data.name || !data.father) {
+            alert('⚠️ Enter Name and Father Name.');
+            return;
+        }
+        batch.students.push(data);
+        saveData();
+        renderBatches();
+        renderTable();
+        clearForm();
+        document.getElementById('studentName').focus();
+    });
+
+    // ============================================================
+    //  ADD ANOTHER
+    // ============================================================
+    document.getElementById('addAnotherBtn').addEventListener('click', function() {
+        if (!isAdmin) { alert('⚠️ Only admin can add!'); return; }
+        const batch = batches[currentBatch];
+        if (!batch) { alert('⚠️ No batch!'); return; }
+        const data = getFormData();
+        if (!data.name || !data.father) {
+            alert('⚠️ Enter Name and Father Name.');
+            return;
+        }
+        batch.students.push(data);
+        saveData();
+        renderBatches();
+        renderTable();
+        clearForm();
+        document.getElementById('studentName').focus();
+    });
+
+    // ============================================================
+    //  EDIT STUDENT
+    // ============================================================
+    function editStudent(index) {
+        if (!isAdmin) { alert('⚠️ Only admin can edit!'); return; }
+        const student = batches[currentBatch].students[index];
+        if (!student) return;
+        document.getElementById('editId').value = index;
+        document.getElementById('studentName').value = student.name || '';
+        document.getElementById('fatherName').value = student.father || '';
+        document.getElementById('admissionFee').value = student.admissionFee || '';
+        document.getElementById('admissionDate').value = student.admissionDate || '';
+        document.getElementById('fee1st').value = student.fee1st || '';
+        document.getElementById('fee1stDate').value = student.fee1stDate || '';
+        document.getElementById('fee2nd').value = student.fee2nd || '';
+        document.getElementById('fee2ndDate').value = student.fee2ndDate || '';
+        document.getElementById('status').value = student.status || '';
+        document.getElementById('dueFee').value = student.dueFee || '';
+        document.getElementById('saveBtn').style.display = 'none';
+        document.getElementById('updateBtn').style.display = 'inline-block';
+        editIndex = index;
+    }
+
+    // ============================================================
+    //  UPDATE STUDENT
+    // ============================================================
+    document.getElementById('updateBtn').addEventListener('click', function() {
+        if (!isAdmin) { alert('⚠️ Only admin can update!'); return; }
+        const index = parseInt(document.getElementById('editId').value);
+        if (isNaN(index) || index < 0 || index >= batches[currentBatch].students.length) {
+            alert('⚠️ Invalid student!');
+            return;
+        }
+        const data = getFormData();
+        if (!data.name || !data.father) {
+            alert('⚠️ Enter Name and Father Name.');
+            return;
+        }
+        batches[currentBatch].students[index] = data;
+        saveData();
+        renderBatches();
+        renderTable();
+        clearForm();
+        document.getElementById('saveBtn').style.display = 'inline-block';
+        document.getElementById('updateBtn').style.display = 'none';
+        editIndex = null;
+    });
+
+    // ============================================================
+    //  PROMOTE STUDENT
+    // ============================================================
+    function promoteStudent(index) {
+        if (!isAdmin) { alert('⚠️ Only admin can promote!'); return; }
+        const student = batches[currentBatch].students[index];
+        if (!student) return;
+        if (student.status && student.status.toLowerCase().includes('promoted')) {
+            alert('ℹ️ Already promoted!');
+            return;
+        }
+        if (!confirm(`Promote "${student.name}" to 2nd semester?`)) return;
+        student.status = 'Promoted to 2nd semester';
+        saveData();
+        renderTable();
+    }
+
+    // ============================================================
+    //  DELETE STUDENT
+    // ============================================================
+    function deleteStudent(index) {
+        if (!isAdmin) { alert('⚠️ Only admin can delete!'); return; }
+        const student = batches[currentBatch].students[index];
+        if (!student) return;
+        if (!confirm(`Delete "${student.name}"?`)) return;
+        batches[currentBatch].students.splice(index, 1);
+        saveData();
+        renderBatches();
+        renderTable();
+        if (editIndex === index) {
+            clearForm();
+            document.getElementById('saveBtn').style.display = 'inline-block';
+            document.getElementById('updateBtn').style.display = 'none';
+            editIndex = null;
+        }
+    }
+
+    // ============================================================
+    //  SEARCH
+    // ============================================================
+    document.getElementById('search
